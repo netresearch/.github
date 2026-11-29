@@ -61,7 +61,12 @@ case "$*" in
     cat "$d/poll-$n.json" ;;
   "api repos/"*"/rules/branches/"*) cat "$d/rules.json" 2>/dev/null || echo '[]' ;;
   "api repos/"*) echo '{"allow_squash_merge":false,"allow_merge_commit":true,"allow_auto_merge":false}' ;;
-  "pr view "*isInMergeQueue*) cat "$d/readback" 2>/dev/null || echo merged ;;
+  "pr view "*isInMergeQueue*)
+    # Apply the shipped --jq program to the recorded pull request.
+    prog=""; prev=""
+    for a in "$@"; do [ "$prev" = "--jq" ] && prog="$a"; prev="$a"; done
+    [ -n "$prog" ] || { echo "read-back without --jq" >&2; exit 2; }
+    jq -r "$prog" "$d/readback.json" ;;
   "pr view "*) echo false ;;
   "pr merge "*) echo "$* after poll $(cat "$d/graphql.count")" >> "$d/merges" ;;
   *) echo "unexpected gh call: $*" >&2; exit 2 ;;
@@ -147,8 +152,8 @@ def select(pages):
 def gate(polls, rules=None, readback=None):
     """Run the step script; return (exit code, output, merge calls, polls made).
 
-    `rules` is the base branch's rule list, `readback` what reading the pull
-    request back after the merge call yields (default: merged).
+    `rules` is the base branch's rule list, `readback` the pull request as
+    `gh pr view --json` returns it after the merge call (default: merged).
     """
     script = yq(STEP + " | .run")
     env_block = json.loads(yq(STEP + " | .env | to_json"))
@@ -161,8 +166,7 @@ def gate(polls, rules=None, readback=None):
             (stubs / f"poll-{index}.json").write_text(json.dumps(pages))
         if rules is not None:
             (stubs / "rules.json").write_text(json.dumps(rules))
-        if readback is not None:
-            (stubs / "readback").write_text(readback + "\n")
+        (stubs / "readback.json").write_text(json.dumps(readback or MERGED))
         env = {
             "PATH": f"{stub_dir}:{os.environ['PATH']}",
             "STUB_DIR": stub_dir,
@@ -276,6 +280,15 @@ class SelectTest(unittest.TestCase):
         self.assertEqual(select(recorded)["failed"], [])
 
 
+MERGED = {"state": "MERGED", "isInMergeQueue": False, "autoMergeRequest": None,
+          "mergeStateStatus": "UNKNOWN"}
+# netresearch/.github#585 on 2026-11-29: checks green, held by unresolved
+# conversations, with the auto-merge request `gh pr merge` armed on 2026-11-20.
+PR_585 = {"state": "OPEN", "isInMergeQueue": False, "mergeStateStatus": "BLOCKED",
+          "autoMergeRequest": {"enabledAt": "2026-11-20T23:32:08Z", "mergeMethod": "MERGE",
+                               "enabledBy": {"login": "github-actions"}}}
+
+
 class GateTest(unittest.TestCase):
     def test_issue_561_merges_once_the_replacing_run_is_green(self):
         first, running, settled = issue_561_states()
@@ -324,7 +337,7 @@ class GateTest(unittest.TestCase):
         # netresearch/.github#585: checks green, PR held by unresolved
         # conversations, `gh pr merge` armed auto-merge on a queued branch.
         code, output, merges, polls = gate([load("t3x-nr-vault-478")],
-                                           rules=[{"type": "merge_queue"}], readback="armed BLOCKED")
+                                           rules=[{"type": "merge_queue"}], readback=PR_585)
         self.assertEqual(code, 0, output)
         self.assertEqual(merges, ["pr merge --merge https://github.com/netresearch/example/pull/1 after poll 1",
                                   "pr merge --disable-auto https://github.com/netresearch/example/pull/1 after poll 1"],
@@ -332,15 +345,23 @@ class GateTest(unittest.TestCase):
         self.assertIn("::warning::GitHub armed auto-merge instead of enqueueing (mergeStateStatus BLOCKED)", output)
 
     def test_auto_merge_armed_without_a_merge_queue_is_kept(self):
-        code, output, merges, polls = gate([load("t3x-nr-vault-478")], readback="armed BLOCKED")
+        code, output, merges, polls = gate([load("t3x-nr-vault-478")], readback=PR_585)
         self.assertEqual((code, len(merges)), (0, 1), output)
         self.assertIn("::notice::GitHub armed auto-merge instead of merging (mergeStateStatus BLOCKED)", output)
 
     def test_open_after_the_merge_call_is_reported(self):
-        code, output, merges, polls = gate([load("t3x-nr-vault-478")], readback="open BLOCKED")
+        code, output, merges, polls = gate([load("t3x-nr-vault-478")],
+                                           readback=dict(PR_585, autoMergeRequest=None))
         self.assertEqual((code, len(merges)), (0, 1), output)
         self.assertIn("::warning::The merge call succeeded but the pull request is still open "
                       "(mergeStateStatus BLOCKED)", output)
+
+    def test_queue_entry_is_read_back(self):
+        code, output, merges, polls = gate([load("t3x-nr-vault-478")], rules=[{"type": "merge_queue"}],
+                                           readback=dict(PR_585, autoMergeRequest=None, isInMergeQueue=True))
+        self.assertEqual((code, len(merges)), (0, 1), output)
+        self.assertIn("Added to the merge queue.", output)
+        self.assertNotIn("::warning::", output)
 
 
 if __name__ == "__main__":
