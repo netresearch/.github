@@ -194,6 +194,12 @@ jobs:
             ... on CheckRun { databaseId name status conclusion
             checkSuite { workflowRun { databaseId event workflow { databaseId } } } }
             ... on StatusContext { context state } } } } } } } } } }
+          # The read-back after the merge call; `gh pr view --json` has no
+          # isInMergeQueue field.
+          READBACK_QUERY: >-
+            query($owner: String!, $repo: String!, $number: Int!) {
+            repository(owner: $owner, name: $repo) { pullRequest(number: $number) {
+            state isInMergeQueue mergeStateStatus autoMergeRequest { enabledAt } } } }
           # Reduces the pages of CHECKS_QUERY to the checks that gate the
           # merge; scripts/test_auto_merge_deps_checks.py runs this program.
           #
@@ -496,11 +502,13 @@ jobs:
           # queue entry. netresearch/.github#585 sat that way from 2026-11-20,
           # held by three unresolved code-scanning threads, while this job
           # reported "All checks passed." So read back what happened.
-          if ! LANDED=$(gh pr view "$PR_URL" --json state,isInMergeQueue,autoMergeRequest,mergeStateStatus \
-                 --jq 'if .state == "MERGED" then "merged"
-                       elif .isInMergeQueue then "queued"
-                       elif .autoMergeRequest != null then "armed \(.mergeStateStatus)"
-                       else "open \(.mergeStateStatus)" end' 2>/dev/null); then
+          if ! LANDED=$(gh api graphql -f owner="${REPO%%/*}" -f repo="${REPO#*/}" \
+                 -F number="$PR_NUMBER" -f query="$READBACK_QUERY" \
+                 --jq '.data.repository.pullRequest
+                       | if .state == "MERGED" then "merged"
+                         elif .isInMergeQueue then "queued"
+                         elif .autoMergeRequest != null then "armed \(.mergeStateStatus)"
+                         else "open \(.mergeStateStatus)" end' 2>/dev/null) || [ -z "$LANDED" ]; then
             echo "::notice::Could not read the pull request back after the merge call - check whether it merged."
             exit 0
           fi
@@ -511,8 +519,12 @@ jobs:
               if [ "$MERGE_QUEUE" = "true" ]; then
                 # Same reasoning as the clearing above: on a queued branch the
                 # request only swallows the next attempt to enqueue by hand.
-                gh pr merge --disable-auto "$PR_URL" || true
-                echo "::warning::GitHub armed auto-merge instead of enqueueing (mergeStateStatus ${LANDED#armed }) - approved, not merged. Something other than checks holds the PR, such as an unresolved conversation; the request was cleared."
+                if gh pr merge --disable-auto "$PR_URL"; then
+                  CLEARED="the request was cleared"
+                else
+                  CLEARED="clearing the request failed, so it may still be armed"
+                fi
+                echo "::warning::GitHub armed auto-merge instead of enqueueing (mergeStateStatus ${LANDED#armed }) - approved, not merged. Something other than checks holds the PR, such as an unresolved conversation; $CLEARED."
               else
                 echo "::notice::GitHub armed auto-merge instead of merging (mergeStateStatus ${LANDED#armed }) - it merges once whatever holds the PR clears."
               fi

@@ -47,6 +47,15 @@ GH_STUB = r"""#!/usr/bin/env bash
 set -euo pipefail
 d="$STUB_DIR"
 case "$*" in
+  "api graphql "*isInMergeQueue*)
+    # The read-back: apply the shipped --jq program to the recorded pull
+    # request, in the shape GraphQL returns it.
+    case " $* " in *" -F number=1 "*) ;; *) echo "read-back without the PR number" >&2; exit 2 ;; esac
+    prog=""; prev=""
+    for a in "$@"; do [ "$prev" = "--jq" ] && prog="$a"; prev="$a"; done
+    [ -n "$prog" ] || { echo "read-back without --jq" >&2; exit 2; }
+    [ -e "$d/readback.fail" ] && { echo "read-back refused" >&2; exit 1; }
+    jq -r "$prog" <(jq '{data: {repository: {pullRequest: .}}}' "$d/readback.json") ;;
   "api graphql "*)
     # The flags the shipped call cannot do without: without --paginate only
     # the first 100 contexts are read, without --slurp the pages are not one
@@ -62,12 +71,12 @@ case "$*" in
   "api repos/"*"/rules/branches/"*) cat "$d/rules.json" 2>/dev/null || echo '[]' ;;
   "api repos/"*) echo '{"allow_squash_merge":false,"allow_merge_commit":true,"allow_auto_merge":false}' ;;
   "pr view "*isInMergeQueue*)
-    # Apply the shipped --jq program to the recorded pull request.
-    prog=""; prev=""
-    for a in "$@"; do [ "$prev" = "--jq" ] && prog="$a"; prev="$a"; done
-    [ -n "$prog" ] || { echo "read-back without --jq" >&2; exit 2; }
-    jq -r "$prog" "$d/readback.json" ;;
+    # The real gh refuses this field: `Unknown JSON field: "isInMergeQueue"`.
+    echo 'Unknown JSON field: "isInMergeQueue"' >&2; exit 1 ;;
   "pr view "*) echo false ;;
+  "pr merge --disable-auto "*)
+    echo "$* after poll $(cat "$d/graphql.count")" >> "$d/merges"
+    [ ! -e "$d/disable.fail" ] || exit 1 ;;
   "pr merge "*) echo "$* after poll $(cat "$d/graphql.count")" >> "$d/merges" ;;
   *) echo "unexpected gh call: $*" >&2; exit 2 ;;
 esac
@@ -149,11 +158,12 @@ def select(pages):
                                      check=True, capture_output=True, text=True).stdout)
 
 
-def gate(polls, rules=None, readback=None):
+def gate(polls, rules=None, readback=None, fail=()):
     """Run the step script; return (exit code, output, merge calls, polls made).
 
     `rules` is the base branch's rule list, `readback` the pull request as
-    `gh pr view --json` returns it after the merge call (default: merged).
+    the GraphQL read-back returns it after the merge call (default: merged).
+    `fail` names stubbed calls that fail: "readback", "disable".
     """
     script = yq(STEP + " | .run")
     env_block = json.loads(yq(STEP + " | .env | to_json"))
@@ -167,6 +177,8 @@ def gate(polls, rules=None, readback=None):
         if rules is not None:
             (stubs / "rules.json").write_text(json.dumps(rules))
         (stubs / "readback.json").write_text(json.dumps(readback or MERGED))
+        for name in fail:
+            (stubs / f"{name}.fail").write_text("")
         env = {
             "PATH": f"{stub_dir}:{os.environ['PATH']}",
             "STUB_DIR": stub_dir,
@@ -180,6 +192,7 @@ def gate(polls, rules=None, readback=None):
             "PR_NUMBER": "1",
             "CHECKS_QUERY": env_block["CHECKS_QUERY"],
             "CHECKS_SELECT": env_block["CHECKS_SELECT"],
+            "READBACK_QUERY": env_block["READBACK_QUERY"],
         }
         result = subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True,
                                 timeout=60)
@@ -343,6 +356,20 @@ class GateTest(unittest.TestCase):
                                   "pr merge --disable-auto https://github.com/netresearch/example/pull/1 after poll 1"],
                          output)
         self.assertIn("::warning::GitHub armed auto-merge instead of enqueueing (mergeStateStatus BLOCKED)", output)
+        self.assertIn("the request was cleared.", output)
+
+    def test_a_failed_clearing_is_not_reported_as_cleared(self):
+        code, output, merges, polls = gate([load("t3x-nr-vault-478")], rules=[{"type": "merge_queue"}],
+                                           readback=PR_585, fail=("disable",))
+        self.assertEqual(code, 0, output)
+        self.assertIn("clearing the request failed, so it may still be armed.", output)
+        self.assertNotIn("the request was cleared", output)
+
+    def test_a_failed_read_back_is_reported(self):
+        code, output, merges, polls = gate([load("t3x-nr-vault-478")], fail=("readback",))
+        self.assertEqual((code, len(merges)), (0, 1), output)
+        self.assertIn("::notice::Could not read the pull request back", output)
+        self.assertNotIn("Merged.", output)
 
     def test_auto_merge_armed_without_a_merge_queue_is_kept(self):
         code, output, merges, polls = gate([load("t3x-nr-vault-478")], readback=PR_585)
