@@ -1,4 +1,4 @@
-# Contributing to Netresearch Projects
+# Contributing to Lufox Projects
 
 We welcome contributions! Here's how to get started.
 

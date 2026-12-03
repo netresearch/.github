@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Build site for GitHub Pages" — the BUILD half that pairs with
 # pages-deploy.yml. It owns checkout + Pages config + toolchain setup +

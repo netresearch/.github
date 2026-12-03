@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Release Please" — runs googleapis/release-please-action to create
 # version-bump PRs with changelogs from conventional commits, so the pinned

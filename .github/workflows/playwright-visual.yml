@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Playwright Visual Regression" — installs deps + Playwright and runs
 # a visual-regression test command, optionally against a PREVIOUSLY BUILT site

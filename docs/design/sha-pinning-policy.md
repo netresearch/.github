@@ -11,7 +11,7 @@ repository, so a compromised or malicious update reaches every consumer on the
 next run. The mitigation is to pin third-party actions to a full-length commit
 SHA, which is immutable.
 
-That mitigation does **not** fit org-owned resources. Netresearch reusable
+That mitigation does **not** fit org-owned resources. Lufox reusable
 workflows live in [`netresearch/.github`](https://github.com/netresearch/.github)
 and [`netresearch/typo3-ci-workflows`](https://github.com/netresearch/typo3-ci-workflows)
 and are referenced as `netresearch/<repo>/.github/workflows/<file>.yml@main`.
