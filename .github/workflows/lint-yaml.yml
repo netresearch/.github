@@ -16,7 +16,7 @@
 #
 #   jobs:
 #     yaml:
-#       uses: netresearch/.github/.github/workflows/lint-yaml.yml@main
+#       uses: lufox-digital/.github/.github/workflows/lint-yaml.yml@main
 #
 # SECURITY: pinned action SHAs, harden-runner, read-only permissions,
 # `persist-credentials: false` on checkout.
@@ -53,7 +53,7 @@ on:
 #
 #   jobs:
 #     yamllint:
-#       uses: netresearch/.github/.github/workflows/lint-yaml.yml@main
+#       uses: lufox-digital/.github/.github/workflows/lint-yaml.yml@main
 #       permissions:
 #         contents: read
 permissions:

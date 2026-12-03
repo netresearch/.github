@@ -57,7 +57,7 @@ Reusable workflows are the primary org-owned resource. Consumers reference them
 by branch:
 
 ```yaml
-uses: netresearch/.github/.github/workflows/php-ci.yml@main
+uses: lufox-digital/.github/.github/workflows/php-ci.yml@main
 ```
 
 There is no digest to bump; a fix on `main` in `netresearch/.github` reaches
@@ -86,7 +86,7 @@ An external action left on a tag fails the audit; an org-owned workflow on
 ### Renovate — no pinning by default, exempt org-owned when opted in
 
 GitHub repos extend the shared preset
-[`github>netresearch/renovate-config`](https://github.com/netresearch/renovate-config),
+[`github>lufox-digital/renovate-config`](https://github.com/netresearch/renovate-config),
 which sets base policy (`config:recommended`, stability delay, deny-lists) and
 does **not** pin actions by default. Pinning is enforcement (zizmor), not a
 default source of update PRs.
@@ -96,7 +96,7 @@ A repo that wants Renovate to maintain third-party SHA pins extends the
 
 ```json
 {
-  "extends": ["github>netresearch/renovate-config:pinning"]
+  "extends": ["github>lufox-digital/renovate-config:pinning"]
 }
 ```
 
@@ -192,7 +192,7 @@ third-party action is a genuine finding.
 1. Third-party `uses:` → `@<sha> # <version>`.
 2. Org-owned `uses:` → `@main`.
 3. If the repo wants Renovate to maintain third-party SHA pins, extend
-   `github>netresearch/renovate-config:pinning` — never
+   `github>lufox-digital/renovate-config:pinning` — never
    `helpers:pinGitHubActionDigests` directly.
 4. Keep `.github/zizmor.yml` `unpinned-uses` policies aligned with this ADR.
 5. If the repo runs CodeQL with the `security-extended` or `security-and-quality`

@@ -10,7 +10,7 @@
 #
 #   jobs:
 #     build:
-#       uses: netresearch/.github/.github/workflows/python-build.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-build.yml@main
 #       permissions:
 #         contents: read
 #
@@ -18,7 +18,7 @@
 #
 #   jobs:
 #     build:
-#       uses: netresearch/.github/.github/workflows/python-build.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-build.yml@main
 #       permissions:
 #         contents: read
 #       with:
@@ -105,7 +105,7 @@ on:
 #
 #   jobs:
 #     build:
-#       uses: netresearch/.github/.github/workflows/python-build.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-build.yml@main
 #       permissions:
 #         contents: read
 permissions: {}

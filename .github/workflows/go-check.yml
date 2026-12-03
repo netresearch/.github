@@ -12,7 +12,7 @@
 #
 #   jobs:
 #     checks:
-#       uses: netresearch/.github/.github/workflows/go-check.yml@main
+#       uses: lufox-digital/.github/.github/workflows/go-check.yml@main
 #       with:
 #         enable-codecov: true
 #         setup-bun: true
@@ -238,7 +238,7 @@ on:
 #
 #   jobs:
 #     build-test:
-#       uses: netresearch/.github/.github/workflows/go-check.yml@main
+#       uses: lufox-digital/.github/.github/workflows/go-check.yml@main
 #       permissions:
 #         contents: read
 #         security-events: write
@@ -530,7 +530,7 @@ jobs:
       - name: Install gosec with the optional tool build cache
         id: tool-cache
         if: ${{ inputs.enable-tool-build-cache }}
-        uses: netresearch/.github/.github/actions/go-tool-build-cache@main
+        uses: lufox-digital/.github/.github/actions/go-tool-build-cache@main
         with:
           tool: gosec
           target: ${{ env.GOSEC_TARGET }}
@@ -719,7 +719,7 @@ jobs:
       - name: Install go-licenses with the optional tool build cache
         id: tool-cache
         if: ${{ inputs.enable-tool-build-cache }}
-        uses: netresearch/.github/.github/actions/go-tool-build-cache@main
+        uses: lufox-digital/.github/.github/actions/go-tool-build-cache@main
         with:
           tool: go-licenses
           target: ${{ env.GO_LICENSES_TARGET }}

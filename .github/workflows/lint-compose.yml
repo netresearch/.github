@@ -10,7 +10,7 @@
 #
 #   jobs:
 #     compose:
-#       uses: netresearch/.github/.github/workflows/lint-compose.yml@main
+#       uses: lufox-digital/.github/.github/workflows/lint-compose.yml@main
 #       with:
 #         compose-files: "compose.yml compose.prod.yml"
 #         env-substitutions: |
@@ -21,7 +21,7 @@
 #
 #   jobs:
 #     compose:
-#       uses: netresearch/.github/.github/workflows/lint-compose.yml@main
+#       uses: lufox-digital/.github/.github/workflows/lint-compose.yml@main
 #
 # DESIGN NOTES
 # ============
@@ -91,7 +91,7 @@ on:
 #
 #   jobs:
 #     lint-compose:
-#       uses: netresearch/.github/.github/workflows/lint-compose.yml@main
+#       uses: lufox-digital/.github/.github/workflows/lint-compose.yml@main
 #       permissions:
 #         contents: read
 permissions:

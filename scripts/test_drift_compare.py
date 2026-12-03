@@ -201,7 +201,7 @@ class TransitionTest(unittest.TestCase):
 
     def test_future_canonical_document_never_inherits_transition(self):
         future = copy.deepcopy(self.b)
-        future["jobs"]["security"]["uses"] = "netresearch/typo3-ci-workflows/.github/workflows/security.yml@v2"
+        future["jobs"]["security"]["uses"] = "lufox-digital/typo3-ci-workflows/.github/workflows/security.yml@v2"
         self.assert_drift(future, self.a)
         self.assert_drift(future, self.b)
         self.assertEqual(self.compare(future, future).returncode, 0)

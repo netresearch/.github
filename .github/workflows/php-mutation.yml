@@ -17,7 +17,7 @@
 #       branches: [main]
 #   jobs:
 #     mutation:
-#       uses: netresearch/.github/.github/workflows/php-mutation.yml@main
+#       uses: lufox-digital/.github/.github/workflows/php-mutation.yml@main
 #       permissions:
 #         contents: read
 #       with:

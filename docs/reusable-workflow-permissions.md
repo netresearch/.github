@@ -101,12 +101,12 @@ contract; never rely on `default_workflow_permissions`:
 permissions: {}
 jobs:
   security:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/security.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/security.yml@main
     permissions:
       contents: read
       security-events: write   # required — SARIF upload; do NOT rely on the repo default
   codeql:
-    uses: netresearch/.github/.github/workflows/codeql.yml@main
+    uses: lufox-digital/.github/.github/workflows/codeql.yml@main
     permissions:
       contents: read
       security-events: write

@@ -48,7 +48,7 @@
 #   permissions: {}
 #   jobs:
 #     release:
-#       uses: netresearch/.github/.github/workflows/release-source-archive.yml@main
+#       uses: lufox-digital/.github/.github/workflows/release-source-archive.yml@main
 #       permissions:
 #         contents: write        # create the release
 #         id-token: write        # Sigstore OIDC identity (cosign + attestations)
@@ -69,7 +69,7 @@
 # VERIFYING
 # =========
 #   gh attestation verify <name>-<tag>-source.tar.gz --repo <owner>/<repo> \
-#     --signer-workflow netresearch/.github/.github/workflows/release-source-archive.yml
+#     --signer-workflow lufox-digital/.github/.github/workflows/release-source-archive.yml
 #
 # REPRODUCIBILITY
 # ===============

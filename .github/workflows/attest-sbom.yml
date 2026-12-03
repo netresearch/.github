@@ -26,7 +26,7 @@
 #
 #   jobs:
 #     build:
-#       uses: netresearch/.github/.github/workflows/build-container-bake.yml@main
+#       uses: lufox-digital/.github/.github/workflows/build-container-bake.yml@main
 #       permissions:
 #         contents: read
 #         packages: write
@@ -40,7 +40,7 @@
 #
 #     attest-sbom:
 #       needs: build
-#       uses: netresearch/.github/.github/workflows/attest-sbom.yml@main
+#       uses: lufox-digital/.github/.github/workflows/attest-sbom.yml@main
 #       permissions:
 #         contents: read
 #         packages: write        # push the attestation next to the image

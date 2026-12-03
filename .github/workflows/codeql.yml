@@ -78,7 +78,7 @@ on:
 #
 #   jobs:
 #     prepare:
-#       uses: netresearch/.github/.github/workflows/codeql.yml@main
+#       uses: lufox-digital/.github/.github/workflows/codeql.yml@main
 #       permissions:
 #         actions: read
 #         contents: read
@@ -222,7 +222,7 @@ jobs:
               - '**/node_modules/**'
               - '.Build/**'
             query-filters:
-              # actions/unpinned-tag fires on every `uses: netresearch/.github/...@main`,
+              # actions/unpinned-tag fires on every `uses: lufox-digital/.github/...@main`,
               # which is this org's documented convention (AGENTS.md): first-party
               # reusables track @main so a fix reaches every consumer, and the
               # third-party actions they call are SHA-pinned inside them — which is
