@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Lint Compose" — validates docker compose configuration by
 # running `docker compose config --quiet` over one or more compose files.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Smoke-test Container" — build the caller's image locally
 # (amd64, --load into the docker daemon), then run

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Attest SBOM" — emits a GitHub-issued, Sigstore-backed SBOM
 # attestation (actions/attest-sbom) for every image a bake run produced,

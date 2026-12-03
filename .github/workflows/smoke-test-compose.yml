@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Smoke-test Compose" — boot a multi-service docker compose
 # stack, wait for it to come up healthy, probe an HTTP endpoint, run a

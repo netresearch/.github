@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Attest release files" — emits a GitHub-issued, Sigstore-backed
 # SLSA build-provenance attestation (actions/attest-build-provenance) for

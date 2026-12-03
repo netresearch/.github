@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Bun dependency submission" — submits the packages resolved in
 # every `bun.lock` of the repository to GitHub's dependency graph through the

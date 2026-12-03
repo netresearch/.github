@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "Lint Container" — Dockerfile lint (hadolint) and optional
 # shellcheck against entrypoint / helper scripts shipped in the image.

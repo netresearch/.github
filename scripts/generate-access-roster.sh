@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Copyright (c) Netresearch DTT GmbH
+# Copyright (c) Lufox Digital GmbH
 #
 # Generate docs/access-roster.md: who holds write, maintain or admin access
 # to each active public repository of the organisation, and who owns the

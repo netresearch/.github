@@ -112,7 +112,7 @@ caller-specific bootstrap and don't generalise cleanly:
 
 ## Conventions
 
-- SPDX `MIT` header + `Copyright (c) 2026 Netresearch DTT GmbH` on every
+- SPDX `MIT` header + `Copyright (c) 2026 Lufox Digital GmbH` on every
   workflow file.
 - All third-party actions SHA-pinned with a trailing `# vX.Y.Z` comment;
   Renovate updates them.

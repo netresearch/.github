@@ -4,7 +4,7 @@ This document describes how decisions are made in the public repositories of the
 
 ## Ownership
 
-Netresearch DTT GmbH owns the organisation and the repositories in it. The company employs the maintainers and is the copyright holder named in the licence files, unless a repository states otherwise.
+Lufox Digital GmbH (formerly Netresearch DTT GmbH) owns the organisation and the repositories in it. The company employs the maintainers and is the copyright holder named in the licence files, unless a repository states otherwise.
 
 ## Roles
 
@@ -31,7 +31,7 @@ Changes to licensing, to this document or to the security policy are decided by 
 Sensitive resources are: write access to a repository, repository and organisation settings, secrets, release signing, and package registry credentials.
 
 - Organisation membership is granted by an organisation owner. The organisation base permission is `write`, so every member can push to every repository that the rulesets do not protect. Admin and maintain roles are granted per repository.
-- Access is revoked when a person leaves Netresearch or no longer works on the project.
+- Access is revoked when a person leaves Lufox or no longer works on the project.
 - After every change of access, an organisation owner regenerates [docs/access-roster.md](docs/access-roster.md).
 - Accounts with access must use two-factor authentication. The organisation enforces this setting.
 

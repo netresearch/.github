@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Netresearch DTT GmbH
+# Copyright (c) 2026 Lufox Digital GmbH
 #
 # Reusable "GitHub Release" — creates (or updates) a GitHub Release with
 # caller-supplied notes using the runner's built-in `gh` CLI, so image repos
