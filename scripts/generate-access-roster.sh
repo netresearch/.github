@@ -19,7 +19,7 @@
 
 set -euo pipefail
 
-ORG="${1:-netresearch}"
+ORG="${1:-lufox-digital}"
 
 owners=$(gh api "orgs/${ORG}/members?role=admin&per_page=100" --paginate --jq '.[].login' | sort -f)
 repos=$(gh api "orgs/${ORG}/repos?type=public&per_page=100" --paginate \

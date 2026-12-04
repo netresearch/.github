@@ -15,7 +15,7 @@
 #   permissions: {}
 #   jobs:
 #     node-ci:
-#       uses: netresearch/.github/.github/workflows/node-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/node-ci.yml@main
 #       permissions:
 #         actions: read
 #         contents: read
@@ -149,7 +149,7 @@ on:
 #
 #   jobs:
 #     node-ci:
-#       uses: netresearch/.github/.github/workflows/node-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/node-ci.yml@main
 #       permissions:
 #         actions: read
 #         contents: read
@@ -160,7 +160,7 @@ permissions: {}
 jobs:
   ts:
     name: TS Check
-    uses: netresearch/.github/.github/workflows/ts-check.yml@main
+    uses: lufox-digital/.github/.github/workflows/ts-check.yml@main
     permissions:
       contents: read
     with:
@@ -177,7 +177,7 @@ jobs:
   test:
     name: Test
     if: ${{ inputs.enable-test }}
-    uses: netresearch/.github/.github/workflows/node-test.yml@main
+    uses: lufox-digital/.github/.github/workflows/node-test.yml@main
     permissions:
       contents: read
     with:
@@ -193,7 +193,7 @@ jobs:
   build:
     name: Build
     if: ${{ inputs.enable-build }}
-    uses: netresearch/.github/.github/workflows/node-build.yml@main
+    uses: lufox-digital/.github/.github/workflows/node-build.yml@main
     permissions:
       contents: read
     with:
@@ -206,7 +206,7 @@ jobs:
 
   node-audit:
     name: Node.js Audit
-    uses: netresearch/.github/.github/workflows/node-audit.yml@main
+    uses: lufox-digital/.github/.github/workflows/node-audit.yml@main
     permissions:
       contents: read
     with:
@@ -215,7 +215,7 @@ jobs:
 
   codeql:
     name: CodeQL
-    uses: netresearch/.github/.github/workflows/codeql.yml@main
+    uses: lufox-digital/.github/.github/workflows/codeql.yml@main
     permissions:
       actions: read
       contents: read
@@ -226,7 +226,7 @@ jobs:
   betterleaks:
     name: Secret Scanning
     if: ${{ inputs.enable-betterleaks && inputs.enable-gitleaks }}
-    uses: netresearch/.github/.github/workflows/betterleaks.yml@main
+    uses: lufox-digital/.github/.github/workflows/betterleaks.yml@main
     permissions:
       contents: read
       security-events: write
@@ -234,7 +234,7 @@ jobs:
   dependency-review:
     name: Dependency Review
     if: ${{ github.event_name == 'pull_request' }}
-    uses: netresearch/.github/.github/workflows/dependency-review.yml@main
+    uses: lufox-digital/.github/.github/workflows/dependency-review.yml@main
     permissions:
       contents: read
       pull-requests: write

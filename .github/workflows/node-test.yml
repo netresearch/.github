@@ -7,7 +7,7 @@
 #
 #   jobs:
 #     test:
-#       uses: netresearch/.github/.github/workflows/node-test.yml@main
+#       uses: lufox-digital/.github/.github/workflows/node-test.yml@main
 #       with:
 #         coverage-upload: true
 #       secrets:
@@ -17,7 +17,7 @@
 #
 #   jobs:
 #     test:
-#       uses: netresearch/.github/.github/workflows/node-test.yml@main
+#       uses: lufox-digital/.github/.github/workflows/node-test.yml@main
 #       with:
 #         test-matrix: '["20","22","24"]'
 #
@@ -111,7 +111,7 @@ on:
 #
 #   jobs:
 #     test:
-#       uses: netresearch/.github/.github/workflows/node-test.yml@main
+#       uses: lufox-digital/.github/.github/workflows/node-test.yml@main
 #       permissions:
 #         contents: read
 permissions: {}

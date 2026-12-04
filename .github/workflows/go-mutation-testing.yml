@@ -25,7 +25,7 @@
 #
 #   jobs:
 #     mutation:
-#       uses: netresearch/.github/.github/workflows/go-mutation-testing.yml@main
+#       uses: lufox-digital/.github/.github/workflows/go-mutation-testing.yml@main
 #       with:
 #         diff-only: ${{ github.event_name == 'pull_request' }}
 #
@@ -98,7 +98,7 @@ on:
 #
 #   jobs:
 #     mutation:
-#       uses: netresearch/.github/.github/workflows/go-mutation-testing.yml@main
+#       uses: lufox-digital/.github/.github/workflows/go-mutation-testing.yml@main
 #       permissions:
 #         contents: read
 #         pull-requests: write

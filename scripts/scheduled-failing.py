@@ -32,7 +32,7 @@ import issue_sweep
 
 # Deliberately not flags, as in renovate-stuck.py: a caller-supplied value
 # would travel into the gh argument list (S8705).
-ORG = "netresearch"
+ORG = "lufox-digital"
 TITLE_PREFIX = "Scheduled runs failing: "
 LABEL = "scheduled-failing"
 RED = {"failure", "cancelled", "timed_out", "startup_failure"}

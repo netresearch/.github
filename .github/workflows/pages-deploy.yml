@@ -93,7 +93,7 @@ on:
 #
 #   jobs:
 #     deploy:
-#       uses: netresearch/.github/.github/workflows/pages-deploy.yml@main
+#       uses: lufox-digital/.github/.github/workflows/pages-deploy.yml@main
 #       needs: build
 #       permissions:
 #         pages: write

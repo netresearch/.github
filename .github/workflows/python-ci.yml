@@ -21,13 +21,13 @@
 #   permissions: {}
 #   jobs:
 #     python-ci:
-#       uses: netresearch/.github/.github/workflows/python-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-ci.yml@main
 #
 # Caller pattern (OS x version matrix + coverage upload + custom commands):
 #
 #   jobs:
 #     python-ci:
-#       uses: netresearch/.github/.github/workflows/python-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-ci.yml@main
 #       with:
 #         os-versions: '["ubuntu-latest","macos-latest","windows-latest"]'
 #         python-versions: '["3.13","3.14"]'
@@ -45,7 +45,7 @@
 #
 #   jobs:
 #     python-ci:
-#       uses: netresearch/.github/.github/workflows/python-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-ci.yml@main
 #       with:
 #         package-manager: uv
 #         install-cmd: 'uv sync --frozen --extra dev'

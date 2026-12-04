@@ -35,6 +35,10 @@ HASH_D = "0fc91287b291000e6b39807d83b918c16e2b96767e9822bceb2505a9e65aab53"
 # every cancel (#594). A fifth reviewed document without a transition. D is E
 # without this block in the `supersede` step.
 HASH_E = "3587f1f7a6fdac70aad2db5ee486379a136e3b9fe7a2c46af76492108d4891ae"
+# The current canonical document: E with its reusable workflow calls moved to the
+# renamed organisation lufox-digital. A sixth reviewed document without a
+# transition. E is F with the reviewed organisation name put back.
+HASH_F = "f997293bff8e5f47b8663f4c15d77e6d528e428245e0b1d63e3a859ebac39ed9"
 REREAD = """\
   if ! now=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq .head.sha); then
     echo "::warning::Could not re-read the pull request head; stopped before run $id."
@@ -48,6 +52,10 @@ REREAD = """\
 # The harden-runner pin of both reviewed documents. Renovate may move the template
 # past it, so the documents are rebuilt with this pin rather than the current one.
 REVIEWED_PIN = "step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2"
+# Documents A to E were reviewed while the organisation was still named
+# netresearch, so they are rebuilt with that name in the job-level calls.
+REVIEWED_ORG = "netresearch/"
+CURRENT_ORG = "lufox-digital/"
 
 
 def fingerprint(document):
@@ -64,16 +72,29 @@ def with_reviewed_pin(document):
     return reviewed
 
 
+def with_reviewed_org(document):
+    reviewed = copy.deepcopy(document)
+    renamed = 0
+    for job in reviewed["jobs"].values():
+        uses = job.get("uses")
+        if isinstance(uses, str) and uses.startswith(CURRENT_ORG):
+            job["uses"] = REVIEWED_ORG + uses[len(CURRENT_ORG):]
+            renamed += 1
+    assert renamed, "no job calls a reusable workflow of the current organisation"
+    return reviewed
+
+
 class TransitionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         current = yaml.load((ROOT / "templates/typo3-extension" / CHECKS).read_text(), Loader=WorkflowLoader)
         cls.current = current
-        cls.d = with_reviewed_pin(current)
+        reviewed = with_reviewed_org(current)
+        cls.d = with_reviewed_pin(reviewed)
         step = next(step for step in cls.d["jobs"]["supersede"]["steps"] if "run" in step)
         assert step["run"].count(REREAD) == 1, step["run"]
         step["run"] = step["run"].replace(REREAD, "")
-        cls.a = with_reviewed_pin(current)
+        cls.a = with_reviewed_pin(reviewed)
         cls.a.pop("concurrency", None)
         cls.a["jobs"].pop("supersede")
         cls.b = copy.deepcopy(cls.a)
@@ -114,7 +135,8 @@ class TransitionTest(unittest.TestCase):
 
     def test_frozen_whole_document_fingerprints(self):
         # Any canonical change except a harden-runner pin bump still fails here.
-        self.assertEqual(fingerprint(with_reviewed_pin(self.current)), HASH_E)
+        self.assertEqual(fingerprint(with_reviewed_pin(self.current)), HASH_F)
+        self.assertEqual(fingerprint(with_reviewed_pin(with_reviewed_org(self.current))), HASH_E)
         self.assertEqual(fingerprint(self.d), HASH_D)
         self.assertEqual(fingerprint(self.a), HASH_A)
         self.assertEqual(fingerprint(self.b), HASH_B)
@@ -201,7 +223,7 @@ class TransitionTest(unittest.TestCase):
 
     def test_future_canonical_document_never_inherits_transition(self):
         future = copy.deepcopy(self.b)
-        future["jobs"]["security"]["uses"] = "netresearch/typo3-ci-workflows/.github/workflows/security.yml@v2"
+        future["jobs"]["security"]["uses"] = "lufox-digital/typo3-ci-workflows/.github/workflows/security.yml@v2"
         self.assert_drift(future, self.a)
         self.assert_drift(future, self.b)
         self.assertEqual(self.compare(future, future).returncode, 0)

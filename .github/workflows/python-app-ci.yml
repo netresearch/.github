@@ -21,7 +21,7 @@
 #   permissions: {}
 #   jobs:
 #     python-app-ci:
-#       uses: netresearch/.github/.github/workflows/python-app-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-app-ci.yml@main
 #       permissions:
 #         actions: read
 #         contents: read
@@ -179,7 +179,7 @@ on:
 #
 #   jobs:
 #     python-app-ci:
-#       uses: netresearch/.github/.github/workflows/python-app-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-app-ci.yml@main
 #       permissions:
 #         actions: read
 #         contents: read
@@ -191,7 +191,7 @@ permissions: {}
 jobs:
   ci:
     name: CI
-    uses: netresearch/.github/.github/workflows/python-ci.yml@main
+    uses: lufox-digital/.github/.github/workflows/python-ci.yml@main
     permissions:
       contents: read
     with:
@@ -212,7 +212,7 @@ jobs:
   build:
     name: Build
     if: ${{ inputs.enable-build }}
-    uses: netresearch/.github/.github/workflows/python-build.yml@main
+    uses: lufox-digital/.github/.github/workflows/python-build.yml@main
     permissions:
       contents: read
     with:
@@ -223,7 +223,7 @@ jobs:
 
   audit:
     name: Audit
-    uses: netresearch/.github/.github/workflows/python-audit.yml@main
+    uses: lufox-digital/.github/.github/workflows/python-audit.yml@main
     permissions:
       contents: read
     with:
@@ -234,7 +234,7 @@ jobs:
   codeql:
     name: CodeQL
     if: ${{ inputs.enable-codeql }}
-    uses: netresearch/.github/.github/workflows/codeql.yml@main
+    uses: lufox-digital/.github/.github/workflows/codeql.yml@main
     permissions:
       actions: read
       contents: read
@@ -245,7 +245,7 @@ jobs:
   betterleaks:
     name: Secret Scanning
     if: ${{ inputs.enable-betterleaks && inputs.enable-gitleaks }}
-    uses: netresearch/.github/.github/workflows/betterleaks.yml@main
+    uses: lufox-digital/.github/.github/workflows/betterleaks.yml@main
     permissions:
       contents: read
       security-events: write
@@ -253,7 +253,7 @@ jobs:
   dependency-review:
     name: Dependency Review
     if: ${{ github.event_name == 'pull_request' }}
-    uses: netresearch/.github/.github/workflows/dependency-review.yml@main
+    uses: lufox-digital/.github/.github/workflows/dependency-review.yml@main
     permissions:
       contents: read
       pull-requests: write
@@ -261,7 +261,7 @@ jobs:
   zizmor:
     name: zizmor
     if: ${{ inputs.enable-zizmor }}
-    uses: netresearch/.github/.github/workflows/zizmor.yml@main
+    uses: lufox-digital/.github/.github/workflows/zizmor.yml@main
     permissions:
       contents: read
       security-events: write
@@ -269,7 +269,7 @@ jobs:
   scorecard:
     name: Scorecard
     if: ${{ inputs.enable-scorecard }}
-    uses: netresearch/.github/.github/workflows/scorecard.yml@main
+    uses: lufox-digital/.github/.github/workflows/scorecard.yml@main
     permissions:
       contents: read
       security-events: write

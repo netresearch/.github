@@ -17,7 +17,7 @@ on:
 #
 #   jobs:
 #     analysis:
-#       uses: netresearch/.github/.github/workflows/scorecard.yml@main
+#       uses: lufox-digital/.github/.github/workflows/scorecard.yml@main
 #       permissions:
 #         actions: read
 #         contents: read

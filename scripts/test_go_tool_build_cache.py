@@ -182,7 +182,7 @@ class ToolBuildCacheTest(unittest.TestCase):
                                              "${{ steps.tool-cache.outputs.module-cache }}/cache/download"])
             self.assertIn("!${{ steps.tool-cache.outputs.module-cache }}/cache/download/golang.org/toolchain", save["with"]["path"])
             helper = next(item for item in steps if item.get("id") == "tool-cache")
-            self.assertEqual(helper["uses"], "netresearch/.github/.github/actions/go-tool-build-cache@main")
+            self.assertEqual(helper["uses"], "lufox-digital/.github/.github/actions/go-tool-build-cache@main")
             self.assertEqual(steps[-2]["name"], "Upload gosec SARIF" if job == "gosec" else "Run license check")
         restore = next(item for item in DESCRIPTOR["runs"]["steps"] if item.get("id") == "restore")
         self.assertNotIn("restore-keys", restore["with"])

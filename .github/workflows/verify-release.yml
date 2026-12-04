@@ -10,7 +10,7 @@
 #
 #   jobs:
 #     verify:
-#       uses: netresearch/.github/.github/workflows/verify-release.yml@main
+#       uses: lufox-digital/.github/.github/workflows/verify-release.yml@main
 #       with:
 #         tag: ${{ github.ref_name }}
 #       permissions:
@@ -49,7 +49,7 @@ on:
       identity-regexp:
         description: "cosign --certificate-identity-regexp for the signing workflow."
         type: string
-        default: "^https://github\\.com/netresearch/\\.github/\\.github/workflows/release-go-app\\.yml@"
+        default: "^https://github\\.com/lufox-digital/\\.github/\\.github/workflows/release-go-app\\.yml@"
       oidc-issuer:
         description: "cosign --certificate-oidc-issuer."
         type: string
@@ -57,7 +57,7 @@ on:
       signer-workflow:
         description: "gh attestation verify --signer-workflow value."
         type: string
-        default: "netresearch/.github/.github/workflows/release-go-app.yml"
+        default: "lufox-digital/.github/.github/workflows/release-go-app.yml"
       checksums-file:
         description: "Name of the checksum manifest among the release assets."
         type: string

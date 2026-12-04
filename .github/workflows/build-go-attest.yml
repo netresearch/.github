@@ -130,7 +130,7 @@ on:
 #
 #   jobs:
 #     build:
-#       uses: netresearch/.github/.github/workflows/build-go-attest.yml@main
+#       uses: lufox-digital/.github/.github/workflows/build-go-attest.yml@main
 #       permissions:
 #         contents: write        # required for release asset upload
 #         id-token: write        # required for provenance attestation

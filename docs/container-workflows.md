@@ -38,13 +38,13 @@ on:
 permissions: { contents: read }
 jobs:
   container:
-    uses: netresearch/.github/.github/workflows/lint-container.yml@main
+    uses: lufox-digital/.github/.github/workflows/lint-container.yml@main
     with:
       shell-scandirs: ./bin ./rootfs/usr/local/bin
   workflows:
-    uses: netresearch/.github/.github/workflows/lint-workflows.yml@main
+    uses: lufox-digital/.github/.github/workflows/lint-workflows.yml@main
   yaml:
-    uses: netresearch/.github/.github/workflows/lint-yaml.yml@main
+    uses: lufox-digital/.github/.github/workflows/lint-yaml.yml@main
 ```
 
 ```yaml
@@ -56,7 +56,7 @@ on:
 permissions: { contents: read }
 jobs:
   smoke:
-    uses: netresearch/.github/.github/workflows/smoke-test-container.yml@main
+    uses: lufox-digital/.github/.github/workflows/smoke-test-container.yml@main
     with:
       image-tag: my-app:test
       target: runtime
@@ -89,7 +89,7 @@ jobs:
       fail-fast: false
       matrix:
         tag: [latest, rolling]
-    uses: netresearch/.github/.github/workflows/security-container.yml@main
+    uses: lufox-digital/.github/.github/workflows/security-container.yml@main
     with:
       image-ref: ghcr.io/${{ github.repository_owner }}/my-app:${{ matrix.tag }}
       sarif-category: trivy-${{ matrix.tag }}

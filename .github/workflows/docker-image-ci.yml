@@ -22,7 +22,7 @@
 #   permissions: {}
 #   jobs:
 #     docker-ci:
-#       uses: netresearch/.github/.github/workflows/docker-image-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/docker-image-ci.yml@main
 #       permissions:
 #         contents: read
 #         packages: write
@@ -178,7 +178,7 @@ on:
 #
 #   jobs:
 #     docker-ci:
-#       uses: netresearch/.github/.github/workflows/docker-image-ci.yml@main
+#       uses: lufox-digital/.github/.github/workflows/docker-image-ci.yml@main
 #       permissions:
 #         contents: read
 #         packages: write
@@ -193,7 +193,7 @@ jobs:
   lint-container:
     name: Lint Container
     if: ${{ inputs.lint-container }}
-    uses: netresearch/.github/.github/workflows/lint-container.yml@main
+    uses: lufox-digital/.github/.github/workflows/lint-container.yml@main
     permissions:
       contents: read
     with:
@@ -203,21 +203,21 @@ jobs:
   lint-yaml:
     name: Lint YAML
     if: ${{ inputs.lint-yaml }}
-    uses: netresearch/.github/.github/workflows/lint-yaml.yml@main
+    uses: lufox-digital/.github/.github/workflows/lint-yaml.yml@main
     permissions:
       contents: read
 
   lint-markdown:
     name: Lint Markdown
     if: ${{ inputs.lint-markdown }}
-    uses: netresearch/.github/.github/workflows/lint-markdown.yml@main
+    uses: lufox-digital/.github/.github/workflows/lint-markdown.yml@main
     permissions:
       contents: read
 
   lint-compose:
     name: Lint Compose
     if: ${{ inputs.lint-compose }}
-    uses: netresearch/.github/.github/workflows/lint-compose.yml@main
+    uses: lufox-digital/.github/.github/workflows/lint-compose.yml@main
     permissions:
       contents: read
     with:
@@ -227,7 +227,7 @@ jobs:
 
   build:
     name: Build (validation)
-    uses: netresearch/.github/.github/workflows/build-container.yml@main
+    uses: lufox-digital/.github/.github/workflows/build-container.yml@main
     # build-container's `build` job statically declares the full set below,
     # so the caller must grant it even though push/sign/attest are false.
     permissions:
@@ -258,7 +258,7 @@ jobs:
   smoke-test:
     name: Smoke Test
     if: ${{ inputs.enable-smoke-test }}
-    uses: netresearch/.github/.github/workflows/smoke-test-container.yml@main
+    uses: lufox-digital/.github/.github/workflows/smoke-test-container.yml@main
     permissions:
       contents: read
     with:
@@ -272,7 +272,7 @@ jobs:
   codeql:
     name: CodeQL
     if: ${{ inputs.enable-codeql }}
-    uses: netresearch/.github/.github/workflows/codeql.yml@main
+    uses: lufox-digital/.github/.github/workflows/codeql.yml@main
     permissions:
       actions: read
       contents: read
@@ -283,7 +283,7 @@ jobs:
   betterleaks:
     name: Secret Scanning
     if: ${{ inputs.enable-betterleaks && inputs.enable-gitleaks }}
-    uses: netresearch/.github/.github/workflows/betterleaks.yml@main
+    uses: lufox-digital/.github/.github/workflows/betterleaks.yml@main
     permissions:
       contents: read
       security-events: write
@@ -291,7 +291,7 @@ jobs:
   dependency-review:
     name: Dependency Review
     if: ${{ github.event_name == 'pull_request' }}
-    uses: netresearch/.github/.github/workflows/dependency-review.yml@main
+    uses: lufox-digital/.github/.github/workflows/dependency-review.yml@main
     permissions:
       contents: read
       pull-requests: write

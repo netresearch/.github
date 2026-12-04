@@ -32,7 +32,7 @@ on:
 #
 #   jobs:
 #     greeting:
-#       uses: netresearch/.github/.github/workflows/greetings.yml@main
+#       uses: lufox-digital/.github/.github/workflows/greetings.yml@main
 #       permissions:
 #         issues: write
 #         pull-requests: write

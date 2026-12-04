@@ -13,11 +13,11 @@
 #
 #   jobs:
 #     build:
-#       uses: netresearch/.github/.github/workflows/pages-build.yml@main
+#       uses: lufox-digital/.github/.github/workflows/pages-build.yml@main
 #       with: { build-command: ..., artifact-path: site/_site }
 #     lighthouse:
 #       needs: build
-#       uses: netresearch/.github/.github/workflows/lighthouse.yml@main
+#       uses: lufox-digital/.github/.github/workflows/lighthouse.yml@main
 #       permissions: { contents: read }
 #       with:
 #         static-dir: .lhci-site/my-project   # lighthouserc staticDistDir + base path

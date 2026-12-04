@@ -16,7 +16,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 
-ISSUE_REPO = "netresearch/.github"
+ISSUE_REPO = "lufox-digital/.github"
 
 
 def run(argv: list[str], name: str) -> str:

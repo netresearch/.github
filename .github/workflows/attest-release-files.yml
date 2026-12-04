@@ -35,7 +35,7 @@
 #
 #   jobs:
 #     release:
-#       uses: netresearch/.github/.github/workflows/python-release.yml@main
+#       uses: lufox-digital/.github/.github/workflows/python-release.yml@main
 #       permissions:
 #         contents: write
 #         id-token: write
@@ -45,7 +45,7 @@
 #
 #     attest:
 #       needs: release
-#       uses: netresearch/.github/.github/workflows/attest-release-files.yml@main
+#       uses: lufox-digital/.github/.github/workflows/attest-release-files.yml@main
 #       permissions:
 #         id-token: write        # Sigstore OIDC identity
 #         attestations: write    # write the attestation to GitHub
@@ -66,7 +66,7 @@
 #
 #     attest:
 #       needs: release
-#       uses: netresearch/.github/.github/workflows/attest-release-files.yml@main
+#       uses: lufox-digital/.github/.github/workflows/attest-release-files.yml@main
 #       permissions:
 #         id-token: write
 #         attestations: write
@@ -94,7 +94,7 @@
 # Verify afterwards with (this reusable workflow is the signer, so name it;
 # `--repo` alone checks the signer against the caller repository and fails):
 #   gh attestation verify <file> --repo <owner>/<repo> \
-#     --signer-workflow netresearch/.github/.github/workflows/attest-release-files.yml
+#     --signer-workflow lufox-digital/.github/.github/workflows/attest-release-files.yml
 #
 # SECURITY: pinned action SHAs, harden-runner, least-privilege job
 # permissions. `subject-path` reaches the run block only through `env:` and

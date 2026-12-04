@@ -141,7 +141,7 @@ on:
         description: "URL of the published GitHub release."
         value: ${{ jobs.release.outputs.release-url }}
       image-ref:
-        description: "Container image reference without tag (e.g. ghcr.io/netresearch/ldap-manager). Empty if container=false."
+        description: "Container image reference without tag (e.g. ghcr.io/lufox-digital/ldap-manager). Empty if container=false."
         value: ${{ jobs.container.outputs.image-ref }}
       image-digest:
         description: "Pushed container image digest (sha256:...). Empty if container=false."
@@ -719,8 +719,8 @@ jobs:
       # reasoning as the "Verify Cosign signature" step in
       # golib-create-release.yml. Defined once so the documented command and
       # the command we actually run cannot drift apart.
-      SIGNER_WORKFLOW: netresearch/.github/.github/workflows/release-go-app.yml
-      SIGNER_IDENTITY: '^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@'
+      SIGNER_WORKFLOW: lufox-digital/.github/.github/workflows/release-go-app.yml
+      SIGNER_IDENTITY: '^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@'
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0

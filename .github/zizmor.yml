@@ -11,6 +11,6 @@ rules:
         # @main. That is what lets a fix reach every consumer without a bump in
         # dozens of repos. The rule below enforces the ref-vs-SHA distinction;
         # which ref is convention, not something zizmor checks.
-        "netresearch/*": ref-pin
+        "lufox-digital/*": ref-pin
         # Everything else must be pinned to a full commit SHA.
         "*": hash-pin

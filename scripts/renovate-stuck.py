@@ -37,7 +37,7 @@ import issue_sweep
 # value would travel into the search query and the gh argument list, which is
 # an argument-injection flow (S8705). A fork that needs another target edits
 # these lines.
-ORG = "netresearch"
+ORG = "lufox-digital"
 TITLE_PREFIX = "Renovate stuck: "
 LABEL = "renovate-stuck"
 RED = {"FAILURE", "ERROR"}

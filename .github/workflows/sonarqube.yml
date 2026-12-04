@@ -18,7 +18,7 @@
 #   permissions: {}
 #   jobs:
 #     sonarqube:
-#       uses: netresearch/.github/.github/workflows/sonarqube.yml@main
+#       uses: lufox-digital/.github/.github/workflows/sonarqube.yml@main
 #       secrets:
 #         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 #         # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}  # only for self-hosted
@@ -84,7 +84,7 @@ on:
 #
 #   jobs:
 #     sonarqube:
-#       uses: netresearch/.github/.github/workflows/sonarqube.yml@main
+#       uses: lufox-digital/.github/.github/workflows/sonarqube.yml@main
 #       permissions:
 #         contents: read
 permissions: {}
