@@ -1,7 +1,12 @@
 name: Auto-merge dependency PRs
 
 on:
-  pull_request:
+  # The self trigger handles this repository's own dependency PRs. It only
+  # calls `gh` review/merge steps gated on the bot author and actor (see the
+  # job's `if:`); it never checks out or runs PR head code, so
+  # pull_request_target (required by the org Actions policy for this file) is
+  # safe here.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
   workflow_call:
     inputs:
       safe-updates-only:
