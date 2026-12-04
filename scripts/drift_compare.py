@@ -69,26 +69,29 @@ CHECKS_CONCURRENCY_VARIANTS = frozenset({
 
 # Complete reviewed Go caller documents, not a concurrency-field exemption.
 # Retire each pair only after read-only discovery proves its consumers migrated.
+# Re-recorded for the organisation rename to lufox-digital: the callers' own
+# `uses:` references changed, so each pair is the same reviewed before/after
+# documents with the new organisation name.
 GO_CONCURRENCY_VARIANTS = {
     ".github/workflows/ci.yml": frozenset({
-        "e26ea16b1f76c83d4ce01e1cf6d75d741fd32386bb9e78c202c5f356b01f461b",
-        "fb2840a850cf893ad0d40ae0f7ed124220fa03ca897be075d4462ecd38835c45",
+        "a710640e590f05be795924f72e505123a3ae9dfcee5f6e0a646dec0b6079505b",
+        "cbfbc5d180902c19e9cb3e0762d462f7ea6ea4465d62ea1e902b58760bbe3386",
     }),
     ".github/workflows/codeql.yml": frozenset({
-        "30c54a9bfa68bc900cfd7fd8bbea592bd85ed9deda224728764d94d7f57f0037",
-        "9797f59a21fbc962b2e13c2d505898f3daaf31cdaaf5dfa5755e545c54df8e4e",
+        "daa3ba1d46518f9d160cc1e1b9da3713ff79ff17b02ac9fbd8bb3d7feb556df9",
+        "434a37c81daf5d7f7be49e17c47bd4a3de056658bf1bd2b91ead362388d9387d",
     }),
     ".github/workflows/betterleaks.yml": frozenset({
-        "cd20037e125efd45568f48a30eef21f4cd077e43ed5bb835969ebf915ce4d373",
-        "74146965e5e63c00d44d362c26b9597284f52698201870ac4429f14c455205e9",
+        "3e9661b544c64bd6cfd9462019f75d21b5154bedc2ee3c090ac201b25c5925c1",
+        "ddc8ae7451e3e1859a5003dae36c28bc39c5a782ad1b37eb343a399f15c73859",
     }),
     ".github/workflows/zizmor.yml": frozenset({
-        "818be610c09a931beb57783e459ed6b5f37dc461d938c4f14ec923b1777df317",
-        "f514f2e25efe9684874ba9e9bc2e68e542103399503e037195c5ea87f0024c03",
+        "8a3317d28db438f9ed08c9972be6ccb3a24f879ddead720e2cb365117d79d3be",
+        "eeeef44b3acd6a7154d5230dab9776360970101c66d66329bbdc25bc9585f423",
     }),
     ".github/workflows/mutation.yml": frozenset({
-        "280dbde91c0b21db6abb49907ea9f9b5849a546336b7bc90f8da8011d35719ee",
-        "0c301b1f2eb746f49d921e1a3f0d9141f6820191a91cf5bf7cd4cb59cc3e5595",
+        "efdb21fdefe8c8ed85c47d7222617835b9e8428e9e0db516bbffe10a699955c7",
+        "58c1b9a54344b9807546f4c58db4678e579d6b31c54e55cd43db2caa65003853",
     }),
 }
 

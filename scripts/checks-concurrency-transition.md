@@ -108,3 +108,13 @@ and stops as soon as it is no longer the run's own head, or cannot be read. Its
 fingerprint is `HASH_E`; D is rebuilt in the tests from E without that block
 and must reproduce `HASH_D`. E gets no transition: a consumer on A, B, C or D
 is drift until synced.
+
+## Sixth document: calls into the renamed organisation
+
+The GitHub organisation `netresearch` was renamed to `lufox-digital`, so the
+job-level `uses:` calls of document F name `lufox-digital`. Documents A to E
+were reviewed under the old name and keep their fingerprints; the tests
+rebuild them from F with `netresearch` put back and must reproduce `HASH_A`
+to `HASH_E`. `CHECKS_CONCURRENCY_VARIANTS` is unchanged. F's fingerprint is
+`HASH_F`. F gets no transition: a consumer on A, B, C, D or E is drift until
+synced.

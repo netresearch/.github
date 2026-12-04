@@ -14,6 +14,11 @@ main/tag push, schedule and manual runs. Mutation already cancelled PR runs;
 the transition also stops its previous main-ref group from cancelling a
 scheduled or manually requested full run. Triggers, jobs and checks are intact.
 
+The organisation rename from `netresearch` to `lufox-digital` changed the
+`uses:` calls in every one of these callers, so the frozen pairs were
+re-recorded from the renamed templates. A consumer that still names
+`netresearch` is drift until synced.
+
 Keep the frozen variants until read-only consumer discovery proves migration is
 complete; remove them in a separate reviewed change. Do not dispatch a fleet
 sync to retire them. Roll back templates safely while both variants remain.

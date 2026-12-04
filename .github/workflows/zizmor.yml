@@ -7,7 +7,7 @@ name: zizmor
 # / Security tab, exactly like the CodeQL and Scorecard reusables. Findings
 # surface as code-scanning alerts; they do NOT fail CI. zizmor automatically
 # discovers a repo's `.github/zizmor.yml` config when present; when the repo
-# has none, the organisation policy is fetched from netresearch/.github at run
+# has none, the organisation policy is fetched from lufox-digital/.github at run
 # time so that consumers do not have to carry a copy of it.
 #
 # Skipped on `merge_group`: the gh-readonly-queue ref is deleted the moment
@@ -51,7 +51,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The organisation policy lives once, in netresearch/.github's own
+      # The organisation policy lives once, in lufox-digital/.github's own
       # .github/zizmor.yml, and is fetched at run time. Consumers used to carry
       # a copy, which meant a reworded comment in it became a pull request in
       # every one of them. A repo that needs a different policy keeps its own
@@ -65,7 +65,7 @@ jobs:
         if: hashFiles('.github/zizmor.yml') == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: netresearch/.github
+          repository: lufox-digital/.github
           ref: main
           path: .zizmor-org
           persist-credentials: false
@@ -79,13 +79,13 @@ jobs:
           SRC=.zizmor-org/.github/zizmor.yml
           # A symlink here would make `cp` copy whatever it points at.
           if [ -L "$SRC" ] || [ ! -f "$SRC" ]; then
-            echo "::error::netresearch/.github@main has no regular .github/zizmor.yml — refusing to audit with zizmor's defaults, which would flag every first-party ref-pinned reusable."
+            echo "::error::lufox-digital/.github@main has no regular .github/zizmor.yml — refusing to audit with zizmor's defaults, which would flag every first-party ref-pinned reusable."
             exit 1
           fi
           mkdir -p .github
           cp "$SRC" .github/zizmor.yml
           rm -rf .zizmor-org
-          echo "Using the organisation zizmor policy from netresearch/.github@main."
+          echo "Using the organisation zizmor policy from lufox-digital/.github@main."
 
       - name: Run zizmor
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
