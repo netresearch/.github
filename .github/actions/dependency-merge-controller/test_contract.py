@@ -32,13 +32,15 @@ class ContractTest(unittest.TestCase):
     # Pins auto-merge-deps.yml, so a change to it is a deliberate one. The
     # gate content was last updated for the read-back after the merge call
     # (#585) and the example caller in its header comment for the
-    # organisation rename to lufox-digital; action pin bumps are left out of it. The caller permission contract is
+    # organisation rename to lufox-digital, and the self trigger for
+    # pull_request_target (the org Actions policy allows only that event for
+    # this file); action pin bumps are left out of it. The caller permission contract is
     # checked by test-permissions.sh.
     def test_legacy_reusable_is_unchanged(self):
         root = Path(__file__).resolve().parents[3]
         legacy = root / ".github/workflows/auto-merge-deps.yml"
         self.assertEqual(fingerprint(legacy.read_bytes()),
-                         "493f893479b285246103f4cc2e857557d4c3b8637f4d4abcc3d4bbf54c95e3e3",
+                         "56f1de63d23f7d0102231049a5e28016f1f08ada938ef0229c8910d8ead22704",
                          msg=".github/workflows/auto-merge-deps.yml changed beyond an action pin or "
                              "version bump. The file is frozen on purpose: revert the edit, or make it "
                              "a deliberate contract change and update this fingerprint in the same PR.")
