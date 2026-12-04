@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap covers October 2026 to September 2027. It applies to every public repository of the `netresearch` organisation that does not carry its own `ROADMAP.md`. A repository-specific roadmap takes precedence over this one.
+This roadmap covers October 2026 to September 2027. It applies to every public repository of the `lufox-digital` organisation that does not carry its own `ROADMAP.md`. A repository-specific roadmap takes precedence over this one.
 
 The roadmap is a maintenance commitment. It does not promise new features.
 
