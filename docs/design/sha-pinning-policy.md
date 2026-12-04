@@ -12,8 +12,8 @@ next run. The mitigation is to pin third-party actions to a full-length commit
 SHA, which is immutable.
 
 That mitigation does **not** fit org-owned resources. Lufox reusable
-workflows live in [`netresearch/.github`](https://github.com/netresearch/.github)
-and [`netresearch/typo3-ci-workflows`](https://github.com/netresearch/typo3-ci-workflows)
+workflows live in [`lufox-digital/.github`](https://github.com/lufox-digital/.github)
+and [`lufox-digital/typo3-ci-workflows`](https://github.com/lufox-digital/typo3-ci-workflows)
 and are referenced as `netresearch/<repo>/.github/workflows/<file>.yml@main`.
 They are first-party and trusted, and consumers are meant to pick up fixes the
 moment they land on `main` — without a digest-bump PR per consumer. Pinning
@@ -22,8 +22,8 @@ them to a SHA defeats that and turns every workflow fix into N follow-up PRs.
 The two requirements pull in opposite directions, so the policy has to
 distinguish the two classes of dependency and the tools have to agree on the
 distinction. In July 2026 they did not: Renovate auto-merged two PRs
-([sdk-api-universal-messenger#38](https://github.com/netresearch/sdk-api-universal-messenger/pull/38),
-[#40](https://github.com/netresearch/sdk-api-universal-messenger/pull/40)) that
+([sdk-api-universal-messenger#38](https://github.com/lufox-digital/sdk-api-universal-messenger/pull/38),
+[#40](https://github.com/lufox-digital/sdk-api-universal-messenger/pull/40)) that
 SHA-pinned and then digest-bumped a `netresearch/.github` reusable-workflow
 reference, against the intent already encoded for zizmor. This ADR records the
 policy and how each tool implements it so the tools stay aligned.
@@ -86,7 +86,7 @@ An external action left on a tag fails the audit; an org-owned workflow on
 ### Renovate — no pinning by default, exempt org-owned when opted in
 
 GitHub repos extend the shared preset
-[`github>lufox-digital/renovate-config`](https://github.com/netresearch/renovate-config),
+[`github>lufox-digital/renovate-config`](https://github.com/lufox-digital/renovate-config),
 which sets base policy (`config:recommended`, stability delay, deny-lists) and
 does **not** pin actions by default. Pinning is enforcement (zizmor), not a
 default source of update PRs.
@@ -179,7 +179,7 @@ third-party action is a genuine finding.
   which carries the `netresearch/**` exemption. Extending
   `helpers:pinGitHubActionDigests` directly re-pins org-owned workflows (the
   July 2026 incident:
-  [sdk-api-universal-messenger#38](https://github.com/netresearch/sdk-api-universal-messenger/pull/38)/[#40](https://github.com/netresearch/sdk-api-universal-messenger/pull/40)).
+  [sdk-api-universal-messenger#38](https://github.com/lufox-digital/sdk-api-universal-messenger/pull/38)/[#40](https://github.com/lufox-digital/sdk-api-universal-messenger/pull/40)).
 - The Scorecard `Pinned-Dependencies` sub-score is intentionally below 10 on
   repos that consume org-owned reusable workflows.
 - SonarCloud `githubactions:S7637` findings on `netresearch/*` are triaged as

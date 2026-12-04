@@ -183,7 +183,7 @@ def gate(polls, rules=None, readback=None, fail=()):
             "PATH": f"{stub_dir}:{os.environ['PATH']}",
             "STUB_DIR": stub_dir,
             "RUNNER_TEMP": stub_dir,
-            "PR_URL": "https://github.com/netresearch/example/pull/1",
+            "PR_URL": "https://github.com/lufox-digital/example/pull/1",
             "GH_TOKEN": "stub",
             "REPO": "netresearch/example",
             "BASE_REF": "main",
@@ -307,7 +307,7 @@ class GateTest(unittest.TestCase):
         first, running, settled = issue_561_states()
         code, output, merges, polls = gate([first, running, settled])
         self.assertEqual(code, 0, output)
-        self.assertEqual(merges, ["pr merge --merge https://github.com/netresearch/example/pull/1 after poll 3"],
+        self.assertEqual(merges, ["pr merge --merge https://github.com/lufox-digital/example/pull/1 after poll 3"],
                          output)
         self.assertIn("Waiting for a run to replace", output)
 
@@ -352,8 +352,8 @@ class GateTest(unittest.TestCase):
         code, output, merges, polls = gate([load("t3x-nr-vault-478")],
                                            rules=[{"type": "merge_queue"}], readback=PR_585)
         self.assertEqual(code, 0, output)
-        self.assertEqual(merges, ["pr merge --merge https://github.com/netresearch/example/pull/1 after poll 1",
-                                  "pr merge --disable-auto https://github.com/netresearch/example/pull/1 after poll 1"],
+        self.assertEqual(merges, ["pr merge --merge https://github.com/lufox-digital/example/pull/1 after poll 1",
+                                  "pr merge --disable-auto https://github.com/lufox-digital/example/pull/1 after poll 1"],
                          output)
         self.assertIn("::warning::GitHub armed auto-merge instead of enqueueing (mergeStateStatus BLOCKED)", output)
         self.assertIn("the request was cleared.", output)

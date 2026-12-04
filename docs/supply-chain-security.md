@@ -18,7 +18,7 @@ When a supply chain attack is discovered:
 
 ### Immediate (within 1 hour)
 
-1. **Deny-list the version** — add to [`netresearch/renovate-config/default.json`](https://github.com/netresearch/renovate-config):
+1. **Deny-list the version** — add to [`lufox-digital/renovate-config/default.json`](https://github.com/lufox-digital/renovate-config):
 
    ```json
    {
@@ -85,6 +85,6 @@ netresearch/renovate-config
 
 | Repo | Role |
 | ---- | ---- |
-| [`netresearch/renovate-config`](https://github.com/netresearch/renovate-config) | Org-wide Renovate preset (deny-lists, stability delay) |
-| [`netresearch/.github`](https://github.com/netresearch/.github) | Org-wide default workflows + generic reusable workflows |
-| [`netresearch/typo3-ci-workflows`](https://github.com/netresearch/typo3-ci-workflows) | TYPO3/PHP-specific reusable workflows |
+| [`lufox-digital/renovate-config`](https://github.com/lufox-digital/renovate-config) | Org-wide Renovate preset (deny-lists, stability delay) |
+| [`lufox-digital/.github`](https://github.com/lufox-digital/.github) | Org-wide default workflows + generic reusable workflows |
+| [`lufox-digital/typo3-ci-workflows`](https://github.com/lufox-digital/typo3-ci-workflows) | TYPO3/PHP-specific reusable workflows |
