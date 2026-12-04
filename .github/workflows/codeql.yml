@@ -229,7 +229,7 @@ jobs:
               # where foreign code actually enters.
               #
               # The distinction the rule cannot make is already enforced elsewhere:
-              # .github/zizmor.yml sets `netresearch/* -> ref-pin` and `* -> hash-pin`,
+              # .github/zizmor.yml sets `lufox-digital/* -> ref-pin` and `* -> hash-pin`,
               # and the shared zizmor workflow installs that config in any consumer
               # that has none. So an unpinned THIRD-PARTY action still fails an audit;
               # what this filter removes is the first-party noise, which every
