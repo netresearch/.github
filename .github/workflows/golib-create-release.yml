@@ -262,7 +262,7 @@ jobs:
           # Verify against this workflow's identity rather than github.repository.
           cosign verify-blob \
             --bundle checksums.txt.sigstore.json \
-            --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/\.github/\.github/workflows/golib-create-release\.yml@" \
+            --certificate-identity-regexp "^https://github\.com/lufox-digital/\.github/\.github/workflows/golib-create-release\.yml@" \
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
             checksums.txt
 

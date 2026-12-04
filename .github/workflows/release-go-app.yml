@@ -720,7 +720,7 @@ jobs:
       # golib-create-release.yml. Defined once so the documented command and
       # the command we actually run cannot drift apart.
       SIGNER_WORKFLOW: lufox-digital/.github/.github/workflows/release-go-app.yml
-      SIGNER_IDENTITY: '^https://github\.com/(netresearch|lufox-digital)/\.github/\.github/workflows/release-go-app\.yml@'
+      SIGNER_IDENTITY: '^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@'
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
