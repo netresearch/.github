@@ -44,13 +44,13 @@ on:
   workflow_call:
     inputs:
       template:
-        description: "Template directory to validate against. Matches a subfolder of netresearch/.github/templates/."
+        description: "Template directory to validate against. Matches a subfolder of lufox-digital/.github/templates/."
         type: string
         required: true
       templates-repo:
-        description: "Repository hosting templates/ (default: netresearch/.github)."
+        description: "Repository hosting templates/ (default: lufox-digital/.github)."
         type: string
-        default: "netresearch/.github"
+        default: "lufox-digital/.github"
       templates-ref:
         description: "Ref of templates-repo to compare against."
         type: string

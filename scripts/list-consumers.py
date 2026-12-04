@@ -36,7 +36,7 @@ CHUNK = 50
 # GraphQL query built below, which is an argument-injection flow (S8705) in
 # exchange for flexibility nobody asked for. A fork that needs another org
 # edits this line.
-ORG = "netresearch"
+ORG = "lufox-digital"
 
 # GitHub owner and repository names. Two things this rejects matter here: a
 # leading hyphen, which `gh` would read as a flag rather than a value, and a

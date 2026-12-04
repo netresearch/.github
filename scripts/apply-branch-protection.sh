@@ -10,12 +10,12 @@ set -euo pipefail
 DRIFT_CONTEXT="drift / Template drift"
 
 declare -A CONSUMERS=(
-  [netresearch/ofelia]=go-app
-  [netresearch/ldap-manager]=go-app
-  [netresearch/ldap-selfservice-password-changer]=go-app
-  [netresearch/raybeam]=go-app
-  [netresearch/simple-ldap-go]=go-lib
-  [netresearch/go-cron]=go-lib
+  [lufox-digital/ofelia]=go-app
+  [lufox-digital/ldap-manager]=go-app
+  [lufox-digital/ldap-selfservice-password-changer]=go-app
+  [lufox-digital/raybeam]=go-app
+  [lufox-digital/simple-ldap-go]=go-lib
+  [lufox-digital/go-cron]=go-lib
 )
 
 for target in "${!CONSUMERS[@]}"; do
